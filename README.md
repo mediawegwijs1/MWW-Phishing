@@ -33,7 +33,7 @@ De startpagina (`index.html`) linkt naar alle drie de opdrachten.
 
 ## Privacy
 
-Alles gebeurt in de browser van het kind. Er wordt niets opgeslagen en niets verstuurd. De pagina's gebruiken geen externe scripts, lettertypes of trackers, en een Content Security Policy blokkeert alle netwerkverbindingen. Alle namen, merken, telefoonnummers en websites in de berichten zijn verzonnen (zoals Roblocks, Pixelcraft en PakketPost). De links in de berichten zijn geen echte links. Geluid staat standaard uit en kan met de knop rechtsboven aangezet worden.
+Alles gebeurt in de browser van het kind. Er wordt niets opgeslagen en niets verstuurd. De pagina's gebruiken geen externe scripts, lettertypes of trackers, en een Content Security Policy blokkeert alle netwerkverbindingen. De berichten gebruiken bekende merknamen (Roblox, Minecraft, TikTok en PostNL), omdat oplichters zich ook echt zo voordoen. De berichten, personen, telefoonnummers en nep-websites zijn verzonnen; deze bedrijven sturen zelf geen nepberichten. De links in de berichten zijn geen echte links. Geluid staat standaard uit en kan met de knop rechtsboven aangezet worden.
 
 ## Mappen
 

@@ -14,7 +14,7 @@
     melding: "🔔 Melding in een spel",
   };
 
-  // Alle namen, adressen en websites zijn verzonnen.
+  // Merknamen zijn echt, maar de nepberichten en nep-websites zijn verzonnen.
   const CARDS = [
     {
       channel: "school", from: "Juf Fatima (groep 6)", contact: true,
@@ -35,10 +35,10 @@
       why: "Opa staat in je contacten en vraagt niks geheims. Gewoon een lief berichtje!",
     },
     {
-      channel: "mail", from: "TikTak <beveiliging@tiktak-veilig.co>",
+      channel: "mail", from: "TikTok <beveiliging@tiktok-veilig.co>",
       subject: "Je account wordt VANDAAG verwijderd",
       text: "Er is iets mis met je account. Log binnen 2 uur in om het te redden, anders ben je alles kwijt.",
-      link: "tiktak-veilig.co/login",
+      link: "tiktok-veilig.co/login",
       real: false, signals: ["afzender", "haast", "link"],
       why: "Een raar adres, een rare link en ze maken je bang zodat je snel inlogt. Bang maken is ook een haast-trucje!",
     },
@@ -50,23 +50,23 @@
       why: "Een gewoon adres, geen haast en geen link. Ze sturen je naar de echte app. Zo doen echte bedrijven het.",
     },
     {
-      channel: "game", from: "Roblocks_Support_Official",
-      text: "Hoi! Ik werk bij Roblocks. Geef mij je wachtwoord, dan krijg je 5000 gratis Robucks 💰",
+      channel: "game", from: "Roblox_Support_Official",
+      text: "Hoi! Ik werk bij Roblox. Geef mij je wachtwoord, dan krijg je 5000 gratis Robux 💰",
       real: false, signals: ["geheim", "cadeau", "afzender"],
       why: "Echte medewerkers vragen nooit om je wachtwoord. En iedereen kan zichzelf 'Support_Official' noemen.",
     },
     {
-      channel: "melding", from: "Roblocks",
+      channel: "melding", from: "Roblox",
       text: "Daan wil met je spelen! Open het spel om mee te doen 🎮",
       real: true,
       why: "Een gewone melding in het spel zelf. Er wordt niks gevraagd en er is geen link.",
     },
     {
       channel: "sms", from: "+44 7700 900456",
-      text: "PakketPost: je pakket staat klaar! Volg het hier:",
-      link: "pakk3tpost.top/volg",
+      text: "PostNL: je pakket staat klaar! Volg het hier:",
+      link: "p0stnl.top/volg",
       real: false, signals: ["afzender", "link"],
-      why: "Een buitenlands nummer en een rare link met een 3 in plaats van een e. Niet klikken!",
+      why: "Een buitenlands nummer en een rare link met een 0 in plaats van een o. Niet klikken!",
     },
     {
       channel: "sms", from: "Mama ❤️", contact: true,
@@ -81,17 +81,17 @@
       why: "Een onbekend nummer dat om je wachtwoord vraagt. Een echte meester vraagt nooit om je wachtwoord!",
     },
     {
-      channel: "mail", from: "Pixelcraft <no-reply@pixelcraft.com>",
+      channel: "mail", from: "Microsoft-account <account-security-noreply@accountprotection.microsoft.com>",
       subject: "Nieuwe inlog op je account",
-      text: "Iemand heeft net ingelogd op jouw account op een nieuwe tablet. Was jij dit? Dan hoef je niks te doen. Was jij het niet? Open de Pixelcraft-app en verander je wachtwoord.",
+      text: "Iemand heeft net ingelogd op jouw account (die je ook voor Minecraft gebruikt) op een nieuwe tablet. Was jij dit? Dan hoef je niks te doen. Was jij het niet? Vraag een volwassene om samen je wachtwoord te veranderen.",
       real: true,
-      why: "Lastig! Dit is echt: het adres klopt, er is geen link en ze vragen niks geheims. Ze sturen je naar de echte app. Twijfel je? Vraag het aan een volwassene.",
+      why: "Lastig! Dit is echt: het adres eindigt op microsoft.com, er is geen link en ze vragen niks geheims. Twijfel je? Vraag het aan een volwassene.",
     },
     {
-      channel: "mail", from: "Pixelcraft Skins <pixelcraft.skins.gratis@gmail.com>",
+      channel: "mail", from: "Minecraft Skins <minecraft.skins.gratis@gmail.com>",
       subject: "Gratiss skins!!! Alleen vandaag!!!",
       text: "Wil jij de zeldzame Gouden Draak skin? Vul je gebruikersnaam en wachtwoord in en hij is van jou!!",
-      link: "pixelcraft-skinz.net",
+      link: "minecraft-skinz.net",
       real: false, signals: ["afzender", "cadeau", "taal", "haast", "geheim", "link"],
       why: "Alle 6 de trucjes zitten erin! Een gmail-adres, gratis skins, fouten, haast, je wachtwoord en een rare link.",
     },

@@ -61,13 +61,13 @@
     },
     {
       title: "Gratis diamanten",
-      avatar: "👾", name: "xX_DiamondKing_Xx", app: "Gamechat in Pixelcraft", theme: "game",
+      avatar: "👾", name: "xX_DiamondKing_Xx", app: "Gamechat in Minecraft", theme: "game",
       start: "a",
       nodes: {
         a: {
           msgs: [
             { them: "Yo! Ik geef vandaag 5000 gratis diamanten weg 💎💎💎" },
-            { them: "Wil je ook? Log even in op mijn site: pixelcraft-gratis.net" },
+            { them: "Wil je ook? Log even in op mijn site: minecraft-gratis.net" },
           ],
           choices: [
             { act: "Ik druk op de link", next: "login" },
@@ -86,8 +86,8 @@
         login: {
           msgs: [{
             screen: {
-              kind: "login", url: "pixelcraft-gratis.net/login",
-              title: "💎 Pixelcraft", lines: ["Log in en krijg 5000 gratis diamanten!"],
+              kind: "login", url: "minecraft-gratis.net/login",
+              title: "💎 Minecraft", lines: ["Log in en krijg 5000 gratis diamanten!"],
               fields: ["Gebruikersnaam", "Wachtwoord"], button: "Inloggen",
             },
           }],
@@ -97,7 +97,7 @@
           ],
         },
         c: {
-          msgs: [{ info: "🔍 Het adres is pixelcraft-gratis.net. Maar de echte website is pixelcraft.com!" }],
+          msgs: [{ info: "🔍 Het adres is minecraft-gratis.net. Maar de echte website is minecraft.net!" }],
           choices: [
             { act: "Ik log toch in, het ziet er echt uit", next: "bad" },
             { act: "Ik ga terug en vertel het aan een volwassene", next: "link" },
@@ -108,7 +108,7 @@
           end: "good", rule: "vertel",
           title: "Geblokkeerd! 🚫",
           text: "Je trapte er niet in. En doordat je hem meldde, beschermde je ook andere spelers.",
-          lesson: "Gratis diamanten, skins of Robucks van een vreemde? Altijd een trucje. Blokkeren en melden!",
+          lesson: "Gratis diamanten, skins of Robux van een vreemde? Altijd een trucje. Blokkeren en melden!",
         },
         link: {
           end: "good", rule: "check",

@@ -10,15 +10,15 @@
     {
       type: "mail",
       context: "📧 Je krijgt deze e-mail. Tik op alles wat jij verdacht vindt!",
-      from: { t: "Roblocks Team <prijs@roblocks-gratis.xyz>", s: "afzender", e: "Het echte Roblocks mailt nooit vanaf een raar adres als roblocks-gratis.xyz." },
-      subject: { t: "GEFELICITEERD!!! Jij hebt 10.000 Robucks gewonnen 🎉🎉🎉", s: "cadeau", e: "Zomaar 10.000 Robucks winnen, terwijl je nergens aan meedeed? Dat is te mooi om waar te zijn!" },
+      from: { t: "Roblox Team <prijs@roblox-gratis.xyz>", s: "afzender", e: "Het echte Roblox mailt nooit vanaf een raar adres als roblox-gratis.xyz." },
+      subject: { t: "GEFELICITEERD!!! Jij hebt 10.000 Robux gewonnen 🎉🎉🎉", s: "cadeau", e: "Zomaar 10.000 Robux winnen, terwijl je nergens aan meedeed? Dat is te mooi om waar te zijn!" },
       body: [
         [{ t: "Beste speler,", ok: "Een gewone begroeting. Daar is niks mis mee." }],
         [{ t: "Jij bent gekozen als de geluksige winaar van deze maand!!", s: "taal", e: "'Geluksige winaar' is fout gespeld, en er staan veel uitroeptekens. Echte bedrijven controleren hun teksten goed." }],
         [{ t: "Let op: je hebt maar 1 uur om je prijs op te halen, anders is hij voor altijd weg!", s: "haast", e: "Ze maken je gehaast, zodat je niet gaat nadenken. Dat is een trucje!" }],
         [{ t: "Vul je gebruikersnaam en wachtwoord in om je prijs te krijgen.", s: "geheim", e: "Je wachtwoord is geheim! Geen enkel echt bedrijf vraagt daarom in een e-mail." }],
-        [{ button: true, t: "🎁 Haal mijn prijs op", s: "link", e: "Deze knop gaat écht naar robl0cks-login.xyz. Zie je de nul in plaats van de o? Dat is niet de echte website!" }],
-        [{ t: "Groetjes, het Roblocks Team", ok: "Een gewone afsluiting. Niks mis mee, maar iedereen kan zo'n naam onder een bericht zetten." }],
+        [{ button: true, t: "🎁 Haal mijn prijs op", s: "link", e: "Deze knop gaat écht naar r0blox-login.xyz. Zie je de nul in plaats van de o? Dat is niet de echte website!" }],
+        [{ t: "Groetjes, het Roblox Team", ok: "Een gewone afsluiting. Niks mis mee, maar iedereen kan zo'n naam onder een bericht zetten." }],
       ],
       lesson: "In dit bericht zaten wel 6 trucjes! Meestal zijn het er minder. Eén trucje is al genoeg om op te passen.",
     },
@@ -29,14 +29,14 @@
       time: "09:41",
       body: [
         [
-          { t: "PakketPost:", ok: "Een bekende naam bovenaan zetten kan iedereen. Daaraan zie je nog niet of het echt is." }, " ",
+          { t: "PostNL:", ok: "Een bekende naam bovenaan zetten kan iedereen. Daaraan zie je nog niet of het echt is." }, " ",
           { t: "Je pakket kon vandaag niet bezorgd worden.", ok: "Dit klinkt heel gewoon. Juist daarom trappen mensen erin!" },
         ],
         [
           { t: "Betaal €1,99 extra voor een nieuwe bezorging.", s: "geheim", e: "Ze vragen om geld. Betalen via een link in een sms is bijna altijd nep. En jij had niks besteld!" }, " ",
           { t: "Doe dit binnen 24 uur, anders gaat je pakket terug.", s: "haast", e: "Weer dat haast-trucje. Zo hopen ze dat je snel betaalt zonder na te denken." },
         ],
-        [{ link: true, t: "pakketpost-bezorging.info/betaal", s: "link", e: "Dit is niet de website van PakketPost. Een rare website met .info erachter: niet op klikken!" }],
+        [{ link: true, t: "postnl-bezorging.info/betaal", s: "link", e: "Dit is niet de website van PostNL. Een rare website met .info erachter: niet op klikken!" }],
       ],
       lesson: "Geen taalfouten dit keer! Toch was het nep. Let daarom altijd op álle trucjes, niet alleen op fouten.",
     },

@@ -72,7 +72,7 @@ main.game[hidden] { display: none; }
 
 /* Extra opdrachten voor wie eerder klaar is */
 .extra-box {
-  margin-top: 16px; padding: 14px 16px 16px;
+  padding: 14px 16px 16px;
   border: 3px dashed #ffb703; border-radius: 20px;
   background: #fffbea; text-align: left;
 }
@@ -84,7 +84,7 @@ main.game[hidden] { display: none; }
 .dialog.wide .stats { margin: 10px 0; }
 .dialog.wide .actions { margin-top: 14px; }
 .dialog.wide .extra-buttons { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.extra-box h3 { margin: 0 0 12px; font-size: 20px; font-weight: 900; }
+.extra-box .extra-intro { margin: 0 0 10px; font-weight: 900; color: var(--ink); }
 .extra-buttons { display: grid; gap: 12px; }
 .btn.extra {
   justify-content: flex-start; text-align: left;
@@ -96,6 +96,51 @@ main.game[hidden] { display: none; }
 .btn.extra small { display: block; font-size: 14px; font-weight: 700; opacity: .95; }
 .btn.extra .extra-icon { font-size: 30px; flex: none; }
 .btn.extra.done::after { content: "✅"; margin-left: auto; padding-left: 8px; }
+
+
+/* Eindscherm in twee stappen */
+.end-page[hidden] { display: none; }
+.end-page { animation: fade-in .3s ease; }
+.dialog:focus { outline: none; }
+
+/* Stap 1: de knop Volgende vult zich rustig in 5 seconden */
+.wait-btn { position: relative; overflow: hidden; isolation: isolate; min-width: 260px; }
+.wait-btn:disabled {
+  filter: none; cursor: default; color: var(--ink);
+  background: #f4f1ff; box-shadow: 0 6px 0 #d9d2ff;
+}
+.wait-btn:disabled::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(135deg, #d9d0ff, #c4b5ff);
+  transform-origin: left center; transform: scaleX(0);
+}
+.wait-btn.waiting::before { animation: wait-fill 5s linear forwards; }
+.wait-btn.ready { animation: pop .5s ease; }
+@keyframes wait-fill { to { transform: scaleX(1); } }
+
+/* Stap 2: drie rustige knoppen onder elkaar */
+.choice-list { display: grid; gap: 14px; max-width: 440px; margin: 18px auto 0; text-align: left; }
+.choice-list > .btn { width: 100%; }
+.btn.extra-toggle {
+  background: #fffbea; color: var(--ink);
+  border: 3px dashed #ffb703; box-shadow: 0 6px 0 #ffe08a;
+}
+.btn.extra-toggle:active { box-shadow: 0 2px 0 #ffe08a; }
+.toggle-arrow { display: inline-block; margin-left: 4px; transition: transform .25s; }
+.extra-toggle[aria-expanded="true"] .toggle-arrow { transform: rotate(180deg); }
+.extra-box:not([hidden]) { animation: open-down .3s ease-out; }
+@keyframes open-down { from { opacity: 0; transform: translateY(-10px); } }
+.link-btn {
+  font: inherit; font-weight: 800; font-size: 16px; color: var(--muted);
+  background: none; border: none; cursor: pointer; margin-top: 18px; padding: 6px 10px;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.link-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wait-btn.waiting::before { animation: none; }
+  .wait-btn.ready, .end-page, .extra-box:not([hidden]) { animation: none; }
+}
 
 @media (max-width: 600px) {
   .level-buttons { gap: 8px; }

@@ -148,6 +148,7 @@
   const game = $("game");
   const stage = $("message");
   const overlay = $("overlay");
+  const endScreen = window.MWW.endScreen(overlay);
 
   let mode = "basis";
   let list = MESSAGES;
@@ -300,16 +301,9 @@
     [...new Set(keys)].forEach((k) => box.append(el("li", "chip", `${S[k].icon} ${S[k].title}`)));
   }
 
-  function openOverlay() {
-    overlay.querySelector(".dialog").classList.toggle("wide", !$("extra-box").hidden);
-    overlay.hidden = false;
-    overlay.querySelector(".actions .btn:not([hidden])").focus();
-  }
-
-  function showExtras() {
+  function markExtras() {
     document.querySelectorAll(".btn.extra").forEach((b) =>
       b.classList.toggle("done", doneModes.has(b.dataset.mode)));
-    $("extra-box").hidden = false;
   }
 
   function addStats() {
@@ -328,7 +322,6 @@
     window.MWW.play(last ? "win" : "good");
     window.MWW.confetti(last ? 160 : 60);
     $("dialog-stats").replaceChildren();
-    $("extra-box").hidden = true;
     $("dialog-lesson").textContent = "💡 " + m.lesson;
     if (!last) {
       $("dialog-emoji").textContent = fix ? "✨" : "🕵️";
@@ -338,9 +331,8 @@
         : `Je hebt alle ${spots.length} trucjes in dit bericht gevonden:`;
       setChips(spots.map((s) => s.data.s));
       $("next-msg-btn").hidden = false;
-      $("again-btn").hidden = true;
-      $("next-btn").hidden = true;
-      openOverlay();
+      endScreen.showResult(false);
+      $("next-msg-btn").focus();
       return;
     }
     doneModes.add(mode);
@@ -363,10 +355,8 @@
     }
     addStats();
     $("next-msg-btn").hidden = true;
-    $("again-btn").hidden = false;
-    $("next-btn").hidden = false;
-    showExtras();
-    openOverlay();
+    markExtras();
+    endScreen.showResult(true);
   }
 
   function start(newMode) {

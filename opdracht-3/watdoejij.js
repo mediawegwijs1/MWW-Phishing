@@ -417,6 +417,7 @@
   const answers = $("answers");
   const ending = $("ending");
   const overlay = $("overlay");
+  const endScreen = window.MWW.endScreen(overlay);
 
   let mode = "basis";
   let stories = STORIES;
@@ -590,10 +591,9 @@
         ? "Alle drie de verhalen liepen meteen goed af. Jij trapt nergens in!"
         : "Je hebt alle verhalen uitgespeeld en weet nu wat je moet doen. Onthoud deze 3 regels:";
     }
-    overlay.hidden = false;
+    endScreen.showResult(true);
     window.MWW.play("win");
     window.MWW.confetti(180);
-    $("again-btn").focus();
   }
 
   function start(newMode) {

@@ -178,6 +178,7 @@
   const deck = $("deck");
   const cardEl = $("card");
   const overlay = $("overlay");
+  const endScreen = window.MWW.endScreen(overlay);
 
   let order = [];
   let index = 0;
@@ -381,7 +382,6 @@
     doneModes.add(mode);
     document.querySelectorAll(".btn.extra").forEach((x) =>
       x.classList.toggle("done", doneModes.has(x.dataset.mode)));
-    $("level-btn").hidden = mode !== "basis";
 
     const box = $("dialog-missed");
     box.replaceChildren();
@@ -395,14 +395,13 @@
     if (wrongReal) {
       box.append(el("p", "missed-title", `Je dacht ${wrongReal} keer dat een echt bericht nep was. Niet álles is nep! Een bekende afzender die niks geheims vraagt en geen haast maakt, is meestal gewoon echt.`));
     }
-    overlay.hidden = false;
+    endScreen.showResult(true);
     if (score / order.length >= 0.8) {
       window.MWW.play("win");
       window.MWW.confetti();
     } else {
       window.MWW.play("lose");
     }
-    $("again-btn").focus();
   }
 
   function pickDeck() {
@@ -446,8 +445,12 @@
   // Extra opdrachten zonder tijd, zodat je rustig kunt nadenken.
   document.querySelectorAll(".btn.extra").forEach((b) =>
     b.addEventListener("click", () => start(0, b.dataset.mode)));
-  $("again-btn").addEventListener("click", () => start(seconds));
-  $("level-btn").addEventListener("click", () => {
+  // Nog een keer: bij de gewone opdracht kies je opnieuw een niveau.
+  $("again-btn").addEventListener("click", () => {
+    if (mode !== "basis") {
+      start(0);
+      return;
+    }
     overlay.hidden = true;
     game.hidden = true;
     startScreen.hidden = false;

@@ -94,26 +94,37 @@
   <!-- Diploma -->
   <div class="overlay" id="overlay" hidden>
     <div class="dialog diploma wide" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
-      <span class="big-emoji" id="dialog-emoji" aria-hidden="true">🏅</span>
-      <p class="badge" id="dialog-badge">Diploma</p>
-      <h2 id="dialog-titel">Phishing Held!</h2>
-      <p id="dialog-text"></p>
-      <div class="stats"><div class="stat"><b id="dialog-stars">⭐⭐⭐</b>sterren</div></div>
-      <ul class="diploma-rules">
-        <li>🛑 <strong>Stop</strong></li>
-        <li>🔍 <strong>Check</strong></li>
-        <li>🗣️ <strong>Vertel</strong></li>
-      </ul>
-      <p class="lesson">💡 Trap je er toch een keer in? Schaam je niet en vertel het meteen aan een volwassene. Hoe sneller, hoe beter!</p>
-      <div class="actions">
-        <button type="button" class="btn" id="again-btn">🔁 Nog een keer</button>
-        <a class="btn green" href="../">🏠 Terug naar start</a>
-      </div>
-      <div class="extra-box" id="extra-box">
-        <h3>⭐ Eerder klaar? Kies een extra opdracht:</h3>
-        <div class="extra-buttons">
-          <button type="button" class="btn extra" data-mode="bonus"><span class="extra-icon" aria-hidden="true">📚</span><span>Bonusverhalen<small>Een nep-winactie, een QR-code op straat en: help, ik ben erin getrapt!</small></span></button>
+      <div class="end-page end-result">
+        <span class="big-emoji" id="dialog-emoji" aria-hidden="true">🏅</span>
+        <p class="badge" id="dialog-badge">Diploma</p>
+        <h2 id="dialog-titel">Phishing Held!</h2>
+        <p id="dialog-text"></p>
+        <div class="stats"><div class="stat"><b id="dialog-stars">⭐⭐⭐</b>sterren</div></div>
+        <ul class="diploma-rules">
+          <li>🛑 <strong>Stop</strong></li>
+          <li>🔍 <strong>Check</strong></li>
+          <li>🗣️ <strong>Vertel</strong></li>
+        </ul>
+        <p class="lesson">💡 Trap je er toch een keer in? Schaam je niet en vertel het meteen aan een volwassene. Hoe sneller, hoe beter!</p>
+        <div class="actions">
+          <button type="button" class="btn wait-btn" hidden><span class="wait-label">Volgende 👉</span></button>
         </div>
+      </div>
+      <div class="end-page end-choice" hidden>
+        <span class="big-emoji" aria-hidden="true">🧭</span>
+        <h2>Wat wil je nu doen?</h2>
+        <div class="choice-list">
+          <button type="button" class="btn secondary" id="again-btn">🔁 Nog een keer</button>
+          <a class="btn green" href="../">🏠 Terug naar start</a>
+          <button type="button" class="btn extra-toggle" aria-expanded="false" aria-controls="extra-box">⭐ Eerder klaar?<span class="toggle-arrow" aria-hidden="true">▾</span></button>
+          <div class="extra-box" id="extra-box" hidden>
+            <p class="extra-intro">Kies een extra opdracht:</p>
+            <div class="extra-buttons">
+              <button type="button" class="btn extra" data-mode="bonus"><span class="extra-icon" aria-hidden="true">📚</span><span>Bonusverhalen<small>Een nep-winactie, een QR-code op straat en: help, ik ben erin getrapt!</small></span></button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="link-btn back-btn">⬅️ Terug naar je score</button>
       </div>
     </div>
   </div>

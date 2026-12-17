@@ -89,5 +89,72 @@ window.MWW = (() => {
     setupSoundToggle();
   }
 
-  return { confetti, play, reduceMotion };
+  // ---------- Eindscherm in twee stappen ----------
+  // Stap 1: score en tips. De knop Volgende werkt pas na 5 seconden, zodat je eerst leest.
+  // Stap 2: rustig kiezen: nog een keer, volgende opdracht of een extra opdracht.
+  const READ_MS = 5000;
+
+  function endScreen(overlay) {
+    const dialog = overlay.querySelector(".dialog");
+    const result = overlay.querySelector(".end-result");
+    const choice = overlay.querySelector(".end-choice");
+    const wait = overlay.querySelector(".wait-btn");
+    const label = wait.querySelector(".wait-label");
+    const toggle = overlay.querySelector(".extra-toggle");
+    const extras = overlay.querySelector(".extra-box");
+    let timer = null;
+    dialog.tabIndex = -1;
+
+    function setExtras(open) {
+      extras.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    function page(showChoice) {
+      result.hidden = showChoice;
+      choice.hidden = !showChoice;
+      setExtras(false);
+      dialog.scrollTop = 0;
+    }
+
+    function showResult(final) {
+      clearTimeout(timer);
+      page(false);
+      wait.hidden = !final;
+      if (final) {
+        wait.disabled = true;
+        wait.classList.remove("ready", "waiting");
+        void wait.offsetWidth;
+        wait.classList.add("waiting");
+        label.textContent = "📖 Lees eerst even rustig…";
+        timer = setTimeout(() => {
+          wait.disabled = false;
+          wait.classList.remove("waiting");
+          wait.classList.add("ready");
+          label.textContent = "Volgende 👉";
+        }, READ_MS);
+      }
+      overlay.hidden = false;
+      if (final) dialog.focus();
+    }
+
+    wait.addEventListener("click", () => {
+      play("click");
+      page(true);
+      choice.querySelector(".btn").focus();
+    });
+    toggle.addEventListener("click", () => {
+      play("click");
+      setExtras(extras.hidden);
+      if (!extras.hidden) extras.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+    overlay.querySelector(".back-btn").addEventListener("click", () => {
+      page(false);
+      wait.focus();
+    });
+
+    return { showResult };
+  }
+
+  return { confetti, play, reduceMotion, endScreen };
 })();

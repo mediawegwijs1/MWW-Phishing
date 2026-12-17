@@ -33,7 +33,7 @@ De startpagina (`index.html`) linkt naar alle drie de opdrachten.
 
 ### ⭐ Eerder klaar?
 
-Aan het eind van elke opdracht kan het kind naar de volgende opdracht gaan of een extra opdracht kiezen. Een afgemaakte extra opdracht krijgt een ✅.
+Het eindscherm van elke opdracht heeft twee stappen. Eerst ziet het kind zijn score, de verbeterpunten en de tips. De knop **Volgende** vult zich rustig en werkt pas na 5 seconden, zodat het kind eerst de tekst leest. Daarna volgen drie rustige knoppen: **Nog een keer**, **de volgende opdracht** en **⭐ Eerder klaar?** Die laatste klapt open en toont de extra opdrachten. Een afgemaakte extra opdracht krijgt een ✅.
 
 * **Opdracht 1:**
   * **Expert-berichten 🎓:** drie lastige nepberichten. Het zijn een Microsoft-mail, een TikTok-bericht en een Discord-bericht van een vriend.

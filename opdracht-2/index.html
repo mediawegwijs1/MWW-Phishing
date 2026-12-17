@@ -94,23 +94,33 @@
   <!-- Resultaat -->
   <div class="overlay" id="overlay" hidden>
     <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
-      <span class="big-emoji" id="dialog-emoji" aria-hidden="true">🏆</span>
-      <h2 id="dialog-titel"></h2>
-      <p id="dialog-text"></p>
-      <div class="stats" id="dialog-stats"></div>
-      <div id="dialog-missed"></div>
-      <p class="lesson" id="dialog-lesson">💡 Echte berichten vragen nooit om je wachtwoord of een code. En ze sturen je naar de echte app, niet naar een rare link.</p>
-      <div class="actions">
-        <button type="button" class="btn" id="again-btn">🔁 Nog een keer</button>
-        <button type="button" class="btn secondary" id="level-btn">🎚️ Ander niveau</button>
-        <a class="btn green" href="../opdracht-3/">Naar opdracht 3 👉</a>
-      </div>
-      <div class="extra-box" id="extra-box">
-        <h3>⭐ Eerder klaar? Kies een extra opdracht:</h3>
-        <div class="extra-buttons">
-          <button type="button" class="btn extra" data-mode="extra"><span class="extra-icon" aria-hidden="true">🧩</span><span>Extra berichten<small>10 nieuwe, lastigere berichten. Echt of nep?</small></span></button>
-          <button type="button" class="btn extra" data-mode="waarom"><span class="extra-icon" aria-hidden="true">🧐</span><span>Waarom-bonus<small>Is het nep? Kies dan ook wélk trucje je zag, voor een bonuspunt!</small></span></button>
+      <div class="end-page end-result">
+        <span class="big-emoji" id="dialog-emoji" aria-hidden="true">🏆</span>
+        <h2 id="dialog-titel"></h2>
+        <p id="dialog-text"></p>
+        <div class="stats" id="dialog-stats"></div>
+        <div id="dialog-missed"></div>
+        <p class="lesson" id="dialog-lesson">💡 Echte berichten vragen nooit om je wachtwoord of een code. En ze sturen je naar de echte app, niet naar een rare link.</p>
+        <div class="actions">
+          <button type="button" class="btn wait-btn" hidden><span class="wait-label">Volgende 👉</span></button>
         </div>
+      </div>
+      <div class="end-page end-choice" hidden>
+        <span class="big-emoji" aria-hidden="true">🧭</span>
+        <h2>Wat wil je nu doen?</h2>
+        <div class="choice-list">
+          <button type="button" class="btn secondary" id="again-btn">🔁 Nog een keer</button>
+          <a class="btn green" href="../opdracht-3/">Naar opdracht 3 👉</a>
+          <button type="button" class="btn extra-toggle" aria-expanded="false" aria-controls="extra-box">⭐ Eerder klaar?<span class="toggle-arrow" aria-hidden="true">▾</span></button>
+          <div class="extra-box" id="extra-box" hidden>
+            <p class="extra-intro">Kies een extra opdracht:</p>
+            <div class="extra-buttons">
+              <button type="button" class="btn extra" data-mode="extra"><span class="extra-icon" aria-hidden="true">🧩</span><span>Extra berichten<small>10 nieuwe, lastigere berichten. Echt of nep?</small></span></button>
+              <button type="button" class="btn extra" data-mode="waarom"><span class="extra-icon" aria-hidden="true">🧐</span><span>Waarom-bonus<small>Is het nep? Kies dan ook wélk trucje je zag, voor een bonuspunt!</small></span></button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="link-btn back-btn">⬅️ Terug naar je score</button>
       </div>
     </div>
   </div>

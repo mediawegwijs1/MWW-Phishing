@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Je krijgt een raar bericht. Jij kiest wat je doet. Loopt het goed af?">
+  <title>Opdracht 3: Wat doe jij? 💬 Phishing Held</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#6c4cff">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/game.css">
+  <link rel="stylesheet" href="watdoejij.css">
+</head>
+<body>
+  <div class="bg-shapes" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <nav class="topnav" aria-label="Navigatie">
+    <a href="../">🏠 <span class="hide-small">Alle opdrachten</span></a>
+    <span class="topnav-title">Opdracht 3 van 3</span>
+    <button type="button" id="sound-toggle" aria-pressed="false">
+      <span data-icon aria-hidden="true">🔇</span><span data-label class="hide-small">Geluid uit</span>
+    </button>
+  </nav>
+
+  <!-- Startscherm -->
+  <section class="start-screen" id="start-screen" aria-labelledby="start-titel">
+    <header class="hero">
+      <h1 id="start-titel"><span class="highlight">Wat doe jij?</span> 💬</h1>
+      <p class="lead">Je herkent nu de trucjes. Maar wat doe je als het echt gebeurt? In drie verhalen kies jij wat je doet. Loopt het goed af?</p>
+    </header>
+
+    <div class="card how">
+      <h2>Zo werkt het</h2>
+      <ol class="how-steps">
+        <li><span class="how-icon" aria-hidden="true">📱</span><span>Je krijgt een bericht of ziet iets raars op je scherm.</span></li>
+        <li><span class="how-icon" aria-hidden="true">👆</span><span>Kies wat jij zou doen.</span></li>
+        <li><span class="how-icon" aria-hidden="true">⭐</span><span>Loopt het meteen goed af? Dan krijg je een ster. Daarna mag je ook de andere eindes ontdekken!</span></li>
+      </ol>
+    </div>
+
+    <button type="button" class="btn start-btn" id="start-btn">💬 Start het eerste verhaal</button>
+  </section>
+
+  <!-- Spel -->
+  <main class="game" id="game" hidden>
+    <section class="story" aria-labelledby="story-title">
+      <div class="hud">
+        <div class="hud-pill">📖 Verhaal <span id="story-num">1</span> van 3</div>
+        <div class="hud-pill" id="stars" aria-label="Sterren">☆☆☆</div>
+      </div>
+      <h2 class="story-title" id="story-title"></h2>
+
+      <div class="screen" id="screen">
+        <div class="screen-top">
+          <span class="avatar" id="screen-avatar" aria-hidden="true"></span>
+          <div class="who"><strong id="screen-name"></strong><small id="screen-app"></small></div>
+        </div>
+        <div class="feed" id="feed" role="log" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="side">
+      <div class="answers" id="answers" role="group" aria-label="Wat doe jij?"></div>
+
+      <section class="ending" id="ending" hidden aria-live="polite">
+        <span class="ending-emoji" id="ending-emoji" aria-hidden="true"></span>
+        <h2 id="ending-title"></h2>
+        <p id="ending-text"></p>
+        <p class="lesson" id="ending-lesson"></p>
+        <div class="actions">
+          <button type="button" class="btn secondary" id="retry-btn">🔁 Ander einde proberen</button>
+          <button type="button" class="btn" id="next-story-btn">Volgend verhaal 👉</button>
+        </div>
+      </section>
+
+      <aside class="card rules" aria-labelledby="rules-titel">
+      <h2 id="rules-titel">🛡️ De 3 gouden regels</h2>
+      <ol class="rule-list">
+        <li data-rule="stop"><span class="rule-icon" aria-hidden="true">🛑</span><div><strong>Stop</strong><small>Niet meteen klikken, antwoorden of iets invullen.</small></div></li>
+        <li data-rule="check"><span class="rule-icon" aria-hidden="true">🔍</span><div><strong>Check</strong><small>Klopt het wel? Kijk naar de trucjes of vraag het op een andere manier, bijvoorbeeld door te bellen.</small></div></li>
+        <li data-rule="vertel"><span class="rule-icon" aria-hidden="true">🗣️</span><div><strong>Vertel</strong><small>Laat het zien aan een volwassene die je vertrouwt.</small></div></li>
+      </ol>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Diploma -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog diploma" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
+      <span class="big-emoji" aria-hidden="true">🏅</span>
+      <p class="badge">Diploma</p>
+      <h2 id="dialog-titel">Phishing Held!</h2>
+      <p id="dialog-text"></p>
+      <div class="stats"><div class="stat"><b id="dialog-stars">⭐⭐⭐</b>sterren</div></div>
+      <ul class="diploma-rules">
+        <li>🛑 <strong>Stop</strong></li>
+        <li>🔍 <strong>Check</strong></li>
+        <li>🗣️ <strong>Vertel</strong></li>
+      </ul>
+      <p class="lesson">💡 Trap je er toch een keer in? Schaam je niet en vertel het meteen aan een volwassene. Hoe sneller, hoe beter!</p>
+      <div class="actions">
+        <button type="button" class="btn" id="again-btn">🔁 Nog een keer</button>
+        <a class="btn green" href="../">🏠 Terug naar start</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/common.js"></script>
+  <script src="watdoejij.js"></script>
+</body>
+</html>

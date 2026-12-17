@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; img-src 'self'; manifest-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Veeg de berichten naar links of rechts. Herken jij welke echt zijn en welke nep?">
+  <title>Opdracht 2: Echt of nep? ✅❌ Phishing Held</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#6c4cff">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/game.css">
+  <link rel="stylesheet" href="echtofnep.css">
+</head>
+<body>
+  <div class="bg-shapes" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <nav class="topnav" aria-label="Navigatie">
+    <a href="../">🏠 <span class="hide-small">Alle opdrachten</span></a>
+    <span class="topnav-title">Opdracht 2 van 3</span>
+    <button type="button" id="sound-toggle" aria-pressed="false">
+      <span data-icon aria-hidden="true">🔇</span><span data-label class="hide-small">Geluid uit</span>
+    </button>
+  </nav>
+
+  <!-- Startscherm -->
+  <section class="start-screen" id="start-screen" aria-labelledby="start-titel">
+    <header class="hero">
+      <h1 id="start-titel"><span class="highlight">Echt of nep?</span> ✅❌</h1>
+      <p class="lead">Je krijgt 12 berichten. Sommige zijn echt, andere zijn van een hacker. Herken jij ze allemaal?</p>
+    </header>
+
+    <div class="card how">
+      <h2>Zo werkt het</h2>
+      <ol class="how-steps">
+        <li><span class="how-icon" aria-hidden="true">👈</span><span>Denk je dat het <strong>nep</strong> is? Veeg naar links of druk op ❌.</span></li>
+        <li><span class="how-icon" aria-hidden="true">👉</span><span>Denk je dat het <strong>echt</strong> is? Veeg naar rechts of druk op ✅.</span></li>
+        <li><span class="how-icon" aria-hidden="true">🗂️</span><span>Gebruik de trucjes van je speurkaart:</span></li>
+      </ol>
+      <ul class="signal-list grid" id="start-signals"></ul>
+    </div>
+
+    <div class="card levels">
+      <h2>Kies je niveau</h2>
+      <div class="level-buttons">
+        <button type="button" class="level" data-seconds="0"><span class="level-emoji" aria-hidden="true">🐢</span><strong>Rustig</strong><span>Geen tijd</span></button>
+        <button type="button" class="level" data-seconds="20"><span class="level-emoji" aria-hidden="true">🐇</span><strong>Snel</strong><span>20 seconden per bericht</span></button>
+        <button type="button" class="level" data-seconds="10"><span class="level-emoji" aria-hidden="true">🚀</span><strong>Supersnel</strong><span>10 seconden per bericht</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spel -->
+  <main class="game" id="game" hidden>
+    <div class="hud">
+      <div class="hud-pill">📩 <span id="card-num">1</span> / <span id="card-total">12</span></div>
+      <div class="hud-pill">⭐ <span id="score">0</span> <span class="hide-small">goed</span></div>
+      <div class="hud-pill" id="timer" hidden>⏱️ <span id="time-left">0</span></div>
+    </div>
+
+    <div class="deck" id="deck">
+      <div class="stamp stamp-fake" aria-hidden="true">NEP</div>
+      <div class="stamp stamp-real" aria-hidden="true">ECHT</div>
+      <article class="msg-card" id="card" aria-live="polite"></article>
+    </div>
+
+    <div class="choices" id="choices">
+      <button type="button" class="choice fake" id="fake-btn"><span aria-hidden="true">❌</span> Nep</button>
+      <button type="button" class="choice real" id="real-btn"><span aria-hidden="true">✅</span> Echt</button>
+    </div>
+
+    <section class="feedback" id="feedback" hidden aria-live="polite">
+      <h2 id="fb-title"></h2>
+      <p id="fb-text"></p>
+      <ul class="chips" id="fb-chips"></ul>
+      <button type="button" class="btn" id="next-card-btn">Volgende 👉</button>
+    </section>
+  </main>
+
+  <!-- Resultaat -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
+      <span class="big-emoji" id="dialog-emoji" aria-hidden="true">🏆</span>
+      <h2 id="dialog-titel"></h2>
+      <p id="dialog-text"></p>
+      <div class="stats" id="dialog-stats"></div>
+      <div id="dialog-missed"></div>
+      <p class="lesson" id="dialog-lesson">💡 Echte berichten vragen nooit om je wachtwoord of een code. En ze sturen je naar de echte app, niet naar een rare link.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="again-btn">🔁 Nog een keer</button>
+        <button type="button" class="btn secondary" id="level-btn">🎚️ Ander niveau</button>
+        <a class="btn green" href="../opdracht-3/">Naar opdracht 3 👉</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/common.js"></script>
+  <script src="../assets/signals.js"></script>
+  <script src="echtofnep.js"></script>
+</body>
+</html>

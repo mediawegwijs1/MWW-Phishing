@@ -51,7 +51,8 @@
   <main class="game" id="game" hidden>
     <section class="story" aria-labelledby="story-title">
       <div class="hud">
-        <div class="hud-pill">📖 Verhaal <span id="story-num">1</span> van 3</div>
+        <div class="hud-pill extra-pill" id="mode-pill" hidden>⭐ Bonus</div>
+        <div class="hud-pill">📖 Verhaal <span id="story-num">1</span> van <span id="story-total">3</span></div>
         <div class="hud-pill" id="stars" aria-label="Sterren">☆☆☆</div>
       </div>
       <h2 class="story-title" id="story-title"></h2>
@@ -92,9 +93,9 @@
 
   <!-- Diploma -->
   <div class="overlay" id="overlay" hidden>
-    <div class="dialog diploma" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
-      <span class="big-emoji" aria-hidden="true">🏅</span>
-      <p class="badge">Diploma</p>
+    <div class="dialog diploma wide" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
+      <span class="big-emoji" id="dialog-emoji" aria-hidden="true">🏅</span>
+      <p class="badge" id="dialog-badge">Diploma</p>
       <h2 id="dialog-titel">Phishing Held!</h2>
       <p id="dialog-text"></p>
       <div class="stats"><div class="stat"><b id="dialog-stars">⭐⭐⭐</b>sterren</div></div>
@@ -107,6 +108,12 @@
       <div class="actions">
         <button type="button" class="btn" id="again-btn">🔁 Nog een keer</button>
         <a class="btn green" href="../">🏠 Terug naar start</a>
+      </div>
+      <div class="extra-box" id="extra-box">
+        <h3>⭐ Eerder klaar? Kies een extra opdracht:</h3>
+        <div class="extra-buttons">
+          <button type="button" class="btn extra" data-mode="bonus"><span class="extra-icon" aria-hidden="true">📚</span><span>Bonusverhalen<small>Een nep-winactie, een QR-code op straat en: help, ik ben erin getrapt!</small></span></button>
+        </div>
       </div>
     </div>
   </div>

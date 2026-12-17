@@ -202,6 +202,214 @@
     },
   ];
 
+  // Extra: bonusverhalen voor wie eerder klaar is.
+  const BONUS = [
+    {
+      title: "De YouTuber-winactie",
+      avatar: "🎬", name: "Timo Gaming ✔️", app: "Privébericht · 12 volgers", theme: "social",
+      start: "a",
+      nodes: {
+        a: {
+          msgs: [
+            { them: "Gefeliciteerd!! 🎉 Je hebt gewonnen in mijn giveaway!" },
+            { them: "Je wint een nieuwe spelcomputer 🎮 Je hoeft alleen €2,95 verzendkosten te betalen: timo-giveaway.shop" },
+          ],
+          choices: [
+            { act: "Ik druk op de link", next: "site" },
+            { say: "Echt?? Ik heb niet eens meegedaan...", next: "b" },
+            { act: "Ik laat het aan mama zien", next: "tell" },
+          ],
+        },
+        b: {
+          msgs: [{ them: "Jawel! Iedereen die mij volgt doet automatisch mee 😉 Maar snel, over 1 uur kies ik een andere winnaar!" }],
+          choices: [
+            { say: "Oké, ik betaal snel!", next: "site" },
+            { act: "Ik kijk eerst op het echte kanaal van Timo", next: "check" },
+            { act: "Ik laat het aan mama zien", next: "tell" },
+          ],
+        },
+        site: {
+          msgs: [{
+            screen: {
+              kind: "pay", url: "timo-giveaway.shop/betalen",
+              title: "🎁 Jouw prijs", lines: ["Betaal €2,95 verzendkosten.", "Vul je naam, je adres en het rekeningnummer van je ouders in:"],
+              fields: ["Naam", "Adres", "Rekeningnummer"], button: "Betalen",
+            },
+          }],
+          choices: [
+            { act: "Ik vul alles in", next: "bad" },
+            { act: "Ik stop en kijk eerst op het echte kanaal van Timo", next: "check" },
+          ],
+        },
+        check: {
+          msgs: [{ info: "🔍 Op het echte kanaal van Timo staat: \"Let op! Nep-accounts zeggen dat je gewonnen hebt. Ik stuur NOOIT zelf berichtjes!\"" }],
+          end: "good", rule: "check",
+          title: "Nep-account ontmaskerd! 🔍",
+          text: "Het was een nep-account met bijna dezelfde naam en maar 12 volgers. Jij hebt niks betaald!",
+          lesson: "Win je iets waar je niet aan meedeed? Dan is het nep. Voor een echte prijs hoef je niks te betalen.",
+        },
+        tell: {
+          msgs: [{ info: "👩 Mama kijkt mee: \"Dit account heeft maar 12 volgers. Het echte account van Timo heeft er 2 miljoen. Dit is nep!\"" }],
+          end: "good", rule: "vertel",
+          title: "Super slim! 🦸",
+          text: "Samen met mama zag je dat het een nep-account was. Jullie hebben het geblokkeerd en gemeld.",
+          lesson: "Twijfel je over een prijs? Laat het altijd eerst aan een volwassene zien.",
+        },
+        bad: {
+          msgs: [
+            { info: "⏳ Een week later..." },
+            { notif: "📭 Geen spelcomputer. Wel een rare afschrijving op de bankrekening van je ouders." },
+          ],
+          end: "bad", rule: "stop",
+          title: "Geen prijs, wel geld kwijt 😱",
+          text: "Er was helemaal geen winactie. De oplichter heeft nu jullie adres en het rekeningnummer van je ouders.",
+          lesson: "Gewonnen zonder mee te doen? Te mooi om waar te zijn! En betalen voor een prijs is altijd een trucje.",
+        },
+      },
+    },
+    {
+      title: "De QR-code op straat",
+      avatar: "📷", name: "Camera", app: "QR-code scannen", theme: "browser",
+      start: "a",
+      nodes: {
+        a: {
+          msgs: [
+            { info: "🚶 Op weg naar school zie je een poster op een lantaarnpaal:" },
+            {
+              screen: {
+                kind: "poster",
+                title: "🍦 GRATIS IJSJE!",
+                lines: ["Scan de QR-code en krijg een gratis ijsje bij elke ijssalon!", "▚▞▚▞▚\n▞▚▞▚▞\n▚▞▚▞▚"],
+                button: "📷 Scan mij",
+              },
+            },
+          ],
+          choices: [
+            { act: "Ik scan de QR-code", next: "scan" },
+            { act: "Ik loop door. Gratis ijs voor iedereen? Te mooi om waar te zijn!", next: "stop" },
+            { act: "Ik maak een foto en vraag het thuis", next: "tell" },
+          ],
+        },
+        scan: {
+          msgs: [{
+            screen: {
+              kind: "login", url: "gratis-ijsje-nl.win/claim",
+              title: "🍦 Gratis ijsje", lines: ["Vul je gegevens in voor je ijsbon:"],
+              fields: ["Je naam", "Je adres", "Telefoonnummer van je ouders"], button: "Ik wil mijn ijsje!",
+            },
+          }],
+          choices: [
+            { act: "Ik vul alles in", next: "bad" },
+            { act: "Ik kijk eerst naar het adres bovenin", next: "c" },
+          ],
+        },
+        c: {
+          msgs: [{ info: "🔍 gratis-ijsje-nl.win? Dat is geen ijssalon die je kent. En waarom willen ze je adres?" }],
+          choices: [
+            { act: "Ik vul het toch in. Gratis ijs!", next: "bad" },
+            { act: "Ik sluit de website en vertel het thuis", next: "close" },
+          ],
+        },
+        stop: {
+          end: "good", rule: "stop",
+          title: "Slim! 🛑",
+          text: "Je liet je niet verleiden. Er was helemaal geen gratis ijsje: de poster was van oplichters.",
+          lesson: "Een QR-code is ook een soort link. Scan niet zomaar codes op onbekende posters of stickers.",
+        },
+        tell: {
+          msgs: [{ info: "👨 Papa kijkt naar de foto: \"Geen enkele ijssalon doet hieraan mee. Dit is nep. Goed dat je het liet zien!\"" }],
+          end: "good", rule: "vertel",
+          title: "Goed gedaan! 🦸",
+          text: "Je vroeg het eerst thuis. Zo kwam je erachter dat de poster nep was.",
+          lesson: "Twijfel je over een QR-code? Vraag het eerst aan een volwassene.",
+        },
+        close: {
+          end: "good", rule: "check",
+          title: "Goed gecheckt! 🔍",
+          text: "Het adres klopte niet en ze wilden je gegevens. Jij hebt niks ingevuld!",
+          lesson: "Kijk na het scannen altijd eerst naar het adres bovenin, voordat je iets invult.",
+        },
+        bad: {
+          msgs: [
+            { info: "⏳ Die avond..." },
+            { notif: "📞 Je ouders krijgen steeds rare telefoontjes en nepberichten." },
+          ],
+          end: "bad", rule: "stop",
+          title: "Geen ijsje, wel rare berichten 😱",
+          text: "Er was geen gratis ijsje. De oplichters hebben nu jullie adres en telefoonnummer en sturen er nepberichten naartoe.",
+          lesson: "Vul nooit je gegevens in op een website die je via een onbekende QR-code vindt.",
+        },
+      },
+    },
+    {
+      title: "Help, ik ben erin getrapt!",
+      avatar: "🎮", name: "Roblox", app: "Melding op je tablet", theme: "game",
+      start: "a",
+      nodes: {
+        a: {
+          msgs: [
+            { info: "😬 Gisteren heb je per ongeluk je wachtwoord ingevuld op een nepwebsite." },
+            { notif: "⚠️ Roblox: Er is ingelogd op je account vanaf een onbekend apparaat." },
+          ],
+          choices: [
+            { act: "Ik vertel het meteen aan papa of mama", next: "tell" },
+            { act: "Ik schaam me. Ik verander stiekem zelf mijn wachtwoord", next: "b" },
+            { act: "Ik doe niks en hoop dat het goed komt", next: "bad" },
+          ],
+        },
+        b: {
+          msgs: [
+            { info: "🔑 Je verandert je wachtwoord... Gelukt!" },
+            { info: "🤔 Maar je gebruikte datzelfde wachtwoord ook voor je e-mail en je andere spellen..." },
+          ],
+          choices: [
+            { act: "Ik vertel het nu toch aan papa of mama", next: "late" },
+            { act: "Ik laat het zo. Het is nu toch opgelost?", next: "bad2" },
+          ],
+        },
+        tell: {
+          msgs: [{ info: "👨 Papa: \"Goed dat je het meteen zegt! We veranderen samen je wachtwoorden, zetten de extra beveiliging met een code aan en waarschuwen je vrienden.\"" }],
+          end: "good", rule: "vertel",
+          title: "Held! 🦸",
+          text: "Jij durfde het te vertellen. Daardoor kon papa snel alles veilig maken. De hacker kan er niet meer in!",
+          lesson: "Erin getrapt? Schaam je niet. Iedereen kan erin trappen, ook volwassenen. Vertel het meteen!",
+        },
+        late: {
+          end: "ok", rule: "vertel",
+          title: "Goed dat je het toch vertelt! 😅",
+          text: "Samen met papa verander je de wachtwoorden van al je accounts. Gelukkig was je op tijd.",
+          lesson: "Gebruik voor elk account een ander wachtwoord. Dan kan een hacker met één wachtwoord niet overal in.",
+        },
+        bad: {
+          msgs: [
+            { info: "⏳ Een dag later..." },
+            { notif: "⚠️ Je wachtwoord is veranderd. Je kunt niet meer inloggen." },
+          ],
+          end: "bad", rule: "vertel",
+          title: "Te laat 😢",
+          text: "Omdat niemand het wist, had de hacker alle tijd. Hij nam je account over en stuurde nepberichten naar je vrienden.",
+          lesson: "Ben je erin getrapt? Vertel het METEEN. Hoe sneller, hoe meer je nog kunt redden.",
+        },
+        bad2: {
+          msgs: [
+            { info: "⏳ Een paar dagen later..." },
+            { notif: "📧 Er is ingelogd op je e-mail vanaf een onbekend apparaat." },
+          ],
+          end: "bad", rule: "vertel",
+          title: "De hacker gaat verder 😱",
+          text: "Met je oude wachtwoord kwam de hacker ook in je e-mail en je andere spellen.",
+          lesson: "Gebruik voor elk account een ander wachtwoord. En vertel het altijd als er iets misgaat!",
+        },
+      },
+    },
+  ];
+
+  const MODES = {
+    basis: { list: STORIES },
+    bonus: { list: BONUS, pill: true },
+  };
+  const doneModes = new Set();
+
   const $ = (id) => document.getElementById(id);
   const startScreen = $("start-screen");
   const game = $("game");
@@ -210,6 +418,8 @@
   const ending = $("ending");
   const overlay = $("overlay");
 
+  let mode = "basis";
+  let stories = STORIES;
   let storyIndex = 0;
   let stars = [];
   let firstTry = true;
@@ -230,14 +440,17 @@
 
   function renderScreen(s) {
     const box = el("div", `fake-site ${s.kind}`);
-    const bar = el("div", "url-bar");
-    bar.append(el("span", null, "🔒"), el("span", "url", s.url));
+    if (s.url) {
+      const bar = el("div", "url-bar");
+      bar.append(el("span", null, "🔒"), el("span", "url", s.url));
+      box.append(bar);
+    }
     const page = el("div", "site-page");
     page.append(el("strong", "site-title", s.title));
     s.lines.forEach((l) => page.append(el("p", null, l)));
     (s.fields || []).forEach((f) => page.append(el("span", "site-field", f)));
     page.append(el("span", "site-button", s.button));
-    box.append(bar, page);
+    box.append(page);
     return box;
   }
 
@@ -276,7 +489,7 @@
 
   async function goTo(key) {
     const myRun = run;
-    const node = STORIES[storyIndex].nodes[key];
+    const node = stories[storyIndex].nodes[key];
     answers.replaceChildren();
     for (const m of node.msgs || []) {
       await showMsg(m, myRun);
@@ -311,8 +524,8 @@
   }
 
   function renderStars() {
-    $("stars").textContent = [0, 1, 2].map((i) => (stars[i] ? "⭐" : "☆")).join("");
-    $("stars").setAttribute("aria-label", `${stars.filter(Boolean).length} van 3 sterren`);
+    $("stars").textContent = stories.map((_, i) => i).map((i) => (stars[i] ? "⭐" : "☆")).join("");
+    $("stars").setAttribute("aria-label", `${stars.filter(Boolean).length} van ${stories.length} sterren`);
   }
 
   function showEnding(node) {
@@ -326,8 +539,8 @@
     $("ending-title").textContent = node.title;
     $("ending-text").textContent = node.text;
     $("ending-lesson").textContent = "💡 " + node.lesson;
-    const last = storyIndex === STORIES.length - 1;
-    $("next-story-btn").textContent = last ? "Naar je diploma 🏅" : "Volgend verhaal 👉";
+    const last = storyIndex === stories.length - 1;
+    $("next-story-btn").textContent = !last ? "Volgend verhaal 👉" : mode === "bonus" ? "Afronden 🏆" : "Naar je diploma 🏅";
     ending.hidden = false;
     highlightRule(node.rule);
     if (node.end === "bad") window.MWW.play("lose");
@@ -340,8 +553,9 @@
 
   function startStory() {
     run++;
-    const s = STORIES[storyIndex];
+    const s = stories[storyIndex];
     $("story-num").textContent = storyIndex + 1;
+    $("story-total").textContent = stories.length;
     $("story-title").textContent = s.title;
     $("screen").dataset.theme = s.theme;
     $("screen-avatar").textContent = s.avatar;
@@ -356,17 +570,36 @@
 
   function finish() {
     const n = stars.filter(Boolean).length;
+    const all = n === stories.length;
     $("dialog-stars").textContent = n ? "⭐".repeat(n) : "0";
-    $("dialog-text").textContent = n === 3
-      ? "Alle drie de verhalen liepen meteen goed af. Jij trapt nergens in!"
-      : "Je hebt alle verhalen uitgespeeld en weet nu wat je moet doen. Onthoud deze 3 regels:";
+    doneModes.add(mode);
+    document.querySelectorAll(".btn.extra").forEach((b) =>
+      b.classList.toggle("done", doneModes.has(b.dataset.mode)));
+    if (mode === "bonus") {
+      $("dialog-emoji").textContent = "🏆";
+      $("dialog-badge").textContent = "Bonus";
+      $("dialog-titel").textContent = "Bonus-Held!";
+      $("dialog-text").textContent = all
+        ? "Ook alle bonusverhalen liepen meteen goed af. Jij bent een echte expert!"
+        : "Je hebt ook de bonusverhalen uitgespeeld. Onthoud deze 3 regels:";
+    } else {
+      $("dialog-emoji").textContent = "🏅";
+      $("dialog-badge").textContent = "Diploma";
+      $("dialog-titel").textContent = "Phishing Held!";
+      $("dialog-text").textContent = all
+        ? "Alle drie de verhalen liepen meteen goed af. Jij trapt nergens in!"
+        : "Je hebt alle verhalen uitgespeeld en weet nu wat je moet doen. Onthoud deze 3 regels:";
+    }
     overlay.hidden = false;
     window.MWW.play("win");
     window.MWW.confetti(180);
     $("again-btn").focus();
   }
 
-  function start() {
+  function start(newMode) {
+    if (typeof newMode === "string") mode = newMode;
+    stories = MODES[mode].list;
+    $("mode-pill").hidden = !MODES[mode].pill;
     storyIndex = 0;
     stars = [];
     firstTry = true;
@@ -378,11 +611,13 @@
     startStory();
   }
 
-  $("start-btn").addEventListener("click", start);
-  $("again-btn").addEventListener("click", start);
+  $("start-btn").addEventListener("click", () => start("basis"));
+  $("again-btn").addEventListener("click", () => start());
+  document.querySelectorAll(".btn.extra").forEach((b) =>
+    b.addEventListener("click", () => start(b.dataset.mode)));
   $("retry-btn").addEventListener("click", startStory);
   $("next-story-btn").addEventListener("click", () => {
-    if (storyIndex === STORIES.length - 1) {
+    if (storyIndex === stories.length - 1) {
       finish();
       return;
     }

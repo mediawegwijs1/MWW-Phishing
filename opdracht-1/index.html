@@ -52,8 +52,9 @@
   <main class="game" id="game" hidden>
     <section class="play-area" aria-labelledby="msg-context">
       <div class="hud">
-        <div class="hud-pill">📩 Bericht <span id="msg-num">1</span> van 3</div>
-        <div class="hud-pill">🔍 <span id="found-count">0</span> van <span id="found-total">0</span> gevonden</div>
+        <div class="hud-pill extra-pill" id="mode-pill" hidden></div>
+        <div class="hud-pill">📩 Bericht <span id="msg-num">1</span> van <span id="msg-total">3</span></div>
+        <div class="hud-pill"><span id="found-icon">🔍</span> <span id="found-count">0</span> van <span id="found-total">0</span> <span id="found-word">gevonden</span></div>
       </div>
 
       <p class="context" id="msg-context"></p>
@@ -91,6 +92,13 @@
         <button type="button" class="btn" id="next-msg-btn">Volgend bericht 👉</button>
         <button type="button" class="btn secondary" id="again-btn" hidden>🔁 Nog een keer</button>
         <a class="btn green" href="../opdracht-2/" id="next-btn" hidden>Naar opdracht 2 👉</a>
+      </div>
+      <div class="extra-box" id="extra-box" hidden>
+        <h3>⭐ Eerder klaar? Kies een extra opdracht:</h3>
+        <div class="extra-buttons">
+          <button type="button" class="btn extra" data-mode="expert"><span class="extra-icon" aria-hidden="true">🎓</span><span>Expert-berichten<small>Nepberichten die er heel echt uitzien. Kun jij ze ontmaskeren?</small></span></button>
+          <button type="button" class="btn extra" data-mode="verbeter"><span class="extra-icon" aria-hidden="true">🛠️</span><span>Verbeter het bericht<small>Haal de trucjes weg en maak er een écht bericht van.</small></span></button>
+        </div>
       </div>
     </div>
   </div>

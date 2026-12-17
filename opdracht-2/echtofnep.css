@@ -94,6 +94,32 @@ main.game { max-width: 640px; justify-items: stretch; gap: 18px; }
 .feedback .chips { margin-bottom: 8px; }
 .feedback .btn { justify-self: end; }
 
+/* Waarom-bonus */
+.why-box {
+  background: #fff; border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+  border: 4px solid #ffb703;
+  animation: pop-in .3s ease;
+}
+.why-box[hidden] { display: none; }
+.why-box h2 { margin: 0 0 2px; font-size: 22px; font-weight: 900; }
+.why-box p { margin: 0 0 12px; color: var(--muted); }
+.why-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.why-opt {
+  font: inherit; font-weight: 800; color: var(--ink); text-align: left;
+  display: flex; align-items: center; gap: 10px;
+  background: #f7f5ff; border: 3px solid #e2dcff; border-radius: 16px;
+  padding: 10px 12px; cursor: pointer;
+  transition: transform .1s, border-color .2s;
+}
+.why-opt:hover { border-color: var(--primary); transform: translateY(-2px); }
+.why-opt:focus-visible { outline: 4px solid var(--primary); outline-offset: 2px; }
+.why-icon { font-size: 26px; flex: none; }
+.fb-bonus { font-weight: 900; color: #b3123a !important; }
+.fb-bonus[data-good="true"] { color: #138a53 !important; }
+.fb-bonus[hidden] { display: none; }
+.extra-pill { background: #fff3c4; }
+
 .missed-title { font-weight: 800; color: var(--ink) !important; }
 .missed-chips { justify-content: center; margin-bottom: 12px; }
 
@@ -102,4 +128,5 @@ main.game { max-width: 640px; justify-items: stretch; gap: 18px; }
   .text { font-size: 19px; }
   .choice { font-size: 22px; }
   .stamp { font-size: 26px; }
+  .why-opt { font-size: 16px; padding: 8px 10px; }
 }

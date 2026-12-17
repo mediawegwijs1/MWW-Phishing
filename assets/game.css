@@ -70,6 +70,33 @@ main.game[hidden] { display: none; }
 }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 
+/* Extra opdrachten voor wie eerder klaar is */
+.extra-box {
+  margin-top: 16px; padding: 14px 16px 16px;
+  border: 3px dashed #ffb703; border-radius: 20px;
+  background: #fffbea; text-align: left;
+}
+.extra-box[hidden] { display: none; }
+/* Eindscherm met extra opdrachten: breder, zodat alles op een liggende tablet past */
+.dialog.wide { max-width: 760px; padding-top: 22px; }
+.dialog.wide .big-emoji { font-size: 44px; }
+.dialog.wide h2 { font-size: 28px; }
+.dialog.wide .stats { margin: 10px 0; }
+.dialog.wide .actions { margin-top: 14px; }
+.dialog.wide .extra-buttons { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.extra-box h3 { margin: 0 0 12px; font-size: 20px; font-weight: 900; }
+.extra-buttons { display: grid; gap: 12px; }
+.btn.extra {
+  justify-content: flex-start; text-align: left;
+  font-size: 18px; padding: 12px 16px; gap: 12px;
+  background: linear-gradient(135deg, #ffb703, #ff8f1f);
+  box-shadow: 0 6px 0 #c96a00, 0 10px 20px rgba(255, 143, 31, .25);
+}
+.btn.extra:active { box-shadow: 0 2px 0 #c96a00; }
+.btn.extra small { display: block; font-size: 14px; font-weight: 700; opacity: .95; }
+.btn.extra .extra-icon { font-size: 30px; flex: none; }
+.btn.extra.done::after { content: "✅"; margin-left: auto; padding-left: 8px; }
+
 @media (max-width: 600px) {
   .level-buttons { gap: 8px; }
   .level { padding: 14px 6px; }

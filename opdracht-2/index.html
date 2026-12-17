@@ -58,8 +58,10 @@
   <!-- Spel -->
   <main class="game" id="game" hidden>
     <div class="hud">
+      <div class="hud-pill extra-pill" id="mode-pill" hidden></div>
       <div class="hud-pill">📩 <span id="card-num">1</span> / <span id="card-total">12</span></div>
       <div class="hud-pill">⭐ <span id="score">0</span> <span class="hide-small">goed</span></div>
+      <div class="hud-pill" id="bonus-pill" hidden>🧐 <span id="bonus">0</span> <span class="hide-small">bonus</span></div>
       <div class="hud-pill" id="timer" hidden>⏱️ <span id="time-left">0</span></div>
     </div>
 
@@ -74,8 +76,15 @@
       <button type="button" class="choice real" id="real-btn"><span aria-hidden="true">✅</span> Echt</button>
     </div>
 
+    <section class="why-box" id="why-box" hidden aria-labelledby="why-title">
+      <h2 id="why-title">🎉 Goed, het is nep! Waarom-bonus:</h2>
+      <p>Welk trucje van je speurkaart zag jij in dit bericht?</p>
+      <div class="why-options" id="why-options"></div>
+    </section>
+
     <section class="feedback" id="feedback" hidden aria-live="polite">
       <h2 id="fb-title"></h2>
+      <p class="fb-bonus" id="fb-bonus" hidden></p>
       <p id="fb-text"></p>
       <ul class="chips" id="fb-chips"></ul>
       <button type="button" class="btn" id="next-card-btn">Volgende 👉</button>
@@ -84,7 +93,7 @@
 
   <!-- Resultaat -->
   <div class="overlay" id="overlay" hidden>
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
+    <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
       <span class="big-emoji" id="dialog-emoji" aria-hidden="true">🏆</span>
       <h2 id="dialog-titel"></h2>
       <p id="dialog-text"></p>
@@ -95,6 +104,13 @@
         <button type="button" class="btn" id="again-btn">🔁 Nog een keer</button>
         <button type="button" class="btn secondary" id="level-btn">🎚️ Ander niveau</button>
         <a class="btn green" href="../opdracht-3/">Naar opdracht 3 👉</a>
+      </div>
+      <div class="extra-box" id="extra-box">
+        <h3>⭐ Eerder klaar? Kies een extra opdracht:</h3>
+        <div class="extra-buttons">
+          <button type="button" class="btn extra" data-mode="extra"><span class="extra-icon" aria-hidden="true">🧩</span><span>Extra berichten<small>10 nieuwe, lastigere berichten. Echt of nep?</small></span></button>
+          <button type="button" class="btn extra" data-mode="waarom"><span class="extra-icon" aria-hidden="true">🧐</span><span>Waarom-bonus<small>Is het nep? Kies dan ook wélk trucje je zag, voor een bonuspunt!</small></span></button>
+        </div>
       </div>
     </div>
   </div>

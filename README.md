@@ -31,6 +31,22 @@ Alle drie de opdrachten gebruiken dezelfde 6 signalen met hetzelfde icoon, zodat
 
 De startpagina (`index.html`) linkt naar alle drie de opdrachten.
 
+### ⭐ Eerder klaar?
+
+Aan het eind van elke opdracht kan het kind naar de volgende opdracht gaan of een extra opdracht kiezen. Een afgemaakte extra opdracht krijgt een ✅.
+
+* **Opdracht 1:**
+  * **Expert-berichten 🎓:** drie lastige nepberichten. Het zijn een Microsoft-mail, een TikTok-bericht en een Discord-bericht van een vriend.
+  * **Verbeter het bericht 🛠️:** het kind tikt op de trucjes in een nepbericht. Elk trucje verandert dan in de tekst van een echt bericht.
+* **Opdracht 2:**
+  * **Extra berichten 🧩:** tien nieuwe, moeilijkere berichten om in te delen als echt of nep, zonder tijdslimiet.
+  * **Waarom-bonus 🧐:** na een goed antwoord bij een nepbericht kiest het kind welk trucje van de speurkaart erin zat. Is dat goed, dan krijgt het een bonuspunt.
+* **Opdracht 3:**
+  * **Bonusverhalen ⭐:** drie nieuwe keuzeverhalen:
+    * een nep-winactie van een YouTuber;
+    * een QR-code op straat;
+    * "Help, ik ben erin getrapt!": wat doe je als het al mis is gegaan?
+
 ## Privacy
 
 Alles gebeurt in de browser van het kind. Er wordt niets opgeslagen en niets verstuurd. De pagina's gebruiken geen externe scripts, lettertypes of trackers, en een Content Security Policy blokkeert alle netwerkverbindingen. De berichten gebruiken bekende merknamen (Roblox, Minecraft, TikTok en PostNL), omdat oplichters zich ook echt zo voordoen. De berichten, personen, telefoonnummers en nep-websites zijn verzonnen; deze bedrijven sturen zelf geen nepberichten. De links in de berichten zijn geen echte links. Geluid staat standaard uit en kan met de knop rechtsboven aangezet worden.
